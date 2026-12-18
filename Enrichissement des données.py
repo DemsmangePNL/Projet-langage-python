@@ -21,8 +21,8 @@ while cvss_score == None:
                 cvss_score =data["containers"]["cna"]["metrics"][0]["cvssV3_1"]["baseScore"]
             elif clé == "cvssV3_0" :  #Cas cvssV3_0
                 cvss_score =data["containers"]["cna"]["metrics"][0]["cvssV3_0"]["baseScore"]
-    except ValueError:   #En cas d'erreur donc pas de score
-        print("Pas de score CVSS disponible")
+    except KeyError:   #En cas d'erreur donc pas de score
+        #print("Pas de score CVSS disponible")
         cvss_score = "N/A"
 #%%
 #Extraire le type cwe
