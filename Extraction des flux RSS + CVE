@@ -52,7 +52,7 @@ def recupJSON(lien) :
             print (f" Erreur :{response.status_code}")
 
 #%%%
-# Étape 3 : Extraction des CVE
+#Étape 3 : Extraction des CVE pour tous les bulletins
 
 def extractionCVE(data):
 
@@ -65,14 +65,11 @@ def extractionCVE(data):
 for bulletin in bulletins:
 
     data = recupJSON(bulletin["Lien"])
-
     if data is not None:
-
         bulletin["CVE"] = extractionCVE(data)
         print("CVE trouvées :", bulletin["CVE"])
 
     else:
-
         bulletin["CVE"] = None
-       
+        print("Erreur de récupération JSON")
             
